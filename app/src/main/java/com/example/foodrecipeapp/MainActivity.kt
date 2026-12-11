@@ -36,6 +36,7 @@ import com.example.foodrecipeapp.home.presentation.HomeDetailPage
 import com.example.foodrecipeapp.home.presentation.HomePage
 import com.example.foodrecipeapp.home.presentation.ProfilePage
 import com.example.foodrecipeapp.recipeDetail.presentation.RecipeDetailPage
+import com.example.foodrecipeapp.search.presentation.SearchPage
 import com.example.foodrecipeapp.ui.theme.ColorTheme
 import com.example.foodrecipeapp.ui.theme.FoodRecipeAppTheme
 
@@ -105,7 +106,7 @@ fun FoodAppMain() {
                     MainTab.SEARCH -> NavDisplay(
                         backStack = searchBackStack,
                         entryProvider = entryProvider {
-                            entry<Search> { RecipeDetailPage("Recipe Page") }
+                            entry<Search> { SearchPage() }
                         })
 
                     MainTab.PROFILE -> NavDisplay(

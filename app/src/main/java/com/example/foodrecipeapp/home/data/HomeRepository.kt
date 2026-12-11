@@ -6,11 +6,11 @@ import com.example.foodrecipeapp.api.data.RecipeDetailsResponse
 
 class HomeRepository(val foodNetworkConnection: ApiFood) {
     suspend fun getRecipes(
-        authorization: String,
-        region: String? = null
+        authorization: String
     ): Result<RecipeApiResponse> {
         return try {
-            val result = foodNetworkConnection.getRecipes("Bearer $authorization", region ?: "US")
+            val result =
+                foodNetworkConnection.getRecipes("Bearer $authorization", null,null)
             Result.success(result)
         } catch (e: Exception) {
             Result.failure(e)

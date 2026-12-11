@@ -8,6 +8,7 @@ import com.example.foodrecipeapp.api.NetworkModule
 import com.example.foodrecipeapp.authentication.injection.AuthenticationModule
 import com.example.foodrecipeapp.home.injection.HomeModule
 import com.example.foodrecipeapp.home.injection.RecipeModule
+import com.example.foodrecipeapp.search.injection.SearchModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.context.startKoin
@@ -23,7 +24,8 @@ class App : Application(), KoinComponent {
                 NetworkModule,
                 AuthenticationModule,
                 HomeModule,
-                RecipeModule
+                RecipeModule,
+                SearchModule,
             )
         }
     }

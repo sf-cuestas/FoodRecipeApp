@@ -10,7 +10,8 @@ interface ApiFood {
     @GET("recipes/search/v3")
     suspend fun getRecipes(
         @Header("Authorization") authorization: String,
-        @Query("region") query: String
+        @Query("region") region: String?,
+        @Query("search_expression") stringToSearch: String?,
     ): RecipeApiResponse
 
     @GET("recipe/v2")

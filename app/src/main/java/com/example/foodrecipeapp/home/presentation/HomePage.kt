@@ -123,17 +123,6 @@ fun HomePage(
         uiState.value.trendingRecipes?.let {
             TrendingRecipes(it)
         }
-
-        Text(
-            text = "Hello $name!",
-            modifier = modifier
-        )
-        Button(onClick = {
-            homeViewModel.updateHomeInformation()
-            navigateToRecipeDetail("sudkud")
-        }) {
-            Text("sdafdsf")
-        }
     }
 }
 
