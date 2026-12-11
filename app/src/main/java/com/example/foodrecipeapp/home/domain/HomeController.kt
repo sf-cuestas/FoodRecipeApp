@@ -22,7 +22,17 @@ class HomeController(
             _homeControllerState.update { state ->
                 result.fold(
                     onSuccess = { data ->
-                        state.copy(recipes = data.recipes.recipe, isLoading = false)
+                        if (data.recipes.recipe.size > 1) {
+                            val listsRecipes =
+                                data.recipes.recipe.chunked(data.recipes.recipe.size / 2)
+                            state.copy(
+                                recipes = listsRecipes[0],
+                                trendingRecipes = listsRecipes[1],
+                                isLoading = false
+                            )
+                        } else {
+                            state.copy(recipes = data.recipes.recipe, isLoading = false)
+                        }
                     },
                     onFailure = {
                         state.copy(isLoading = false, error = true)
@@ -60,5 +70,4 @@ class HomeController(
             onFailure = { Result.success("") }
         )
     }
-
 }

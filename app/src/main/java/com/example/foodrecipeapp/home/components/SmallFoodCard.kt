@@ -10,20 +10,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.foodrecipeapp.app.data.Recipe
 import com.example.foodrecipeapp.ui.theme.ColorTheme
 import com.example.foodrecipeapp.ui.theme.Padding
 import com.example.foodrecipeapp.ui.theme.TextStyleTheme
 import com.example.foodrecipeapp.ui.theme.FoodRecipeAppTheme
 
 @Composable
-fun SmallFoodCard(modifier: Modifier = Modifier) {
+fun SmallFoodCard(recipe: Recipe, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
@@ -36,18 +36,19 @@ fun SmallFoodCard(modifier: Modifier = Modifier) {
             FoodCardBackground(
                 modifier = Modifier.height(112.dp),
                 preparationTime = 35,
-                showSaveButton = false
+                showSaveButton = false,
+                imageUrl = recipe.recipe_image
             )
             Text(
                 modifier = Modifier.padding(Padding.m),
-                text = "Crispy Honey Soy Tofu Bowls",
+                text = recipe.recipe_name ?: "",
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = TextStyleTheme.titleTextStyle
             )
             Text(
                 modifier = Modifier.padding(horizontal = Padding.m),
-                text = "Easy",
+                text = recipe.recipe_types.recipe_type.toString(),
                 style = TextStyleTheme.paragraphTextStyle.copy(color = ColorTheme.Secondary)
             )
         }
@@ -58,6 +59,6 @@ fun SmallFoodCard(modifier: Modifier = Modifier) {
 @Composable
 private fun MediumFoodCardPreview() {
     FoodRecipeAppTheme {
-        SmallFoodCard()
+        //SmallFoodCard()
     }
 }

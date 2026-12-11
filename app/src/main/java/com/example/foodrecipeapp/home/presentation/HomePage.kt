@@ -120,8 +120,9 @@ fun HomePage(
             QuickRecipes(it)
         }
 
-
-        TrendingRecipes()
+        uiState.value.trendingRecipes?.let {
+            TrendingRecipes(it)
+        }
 
         Text(
             text = "Hello $name!",
@@ -180,7 +181,7 @@ private fun QuickRecipes(recipes: List<Recipe>) {
 }
 
 @Composable
-private fun TrendingRecipes() {
+private fun TrendingRecipes(trendingRecipes: List<Recipe>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -211,25 +212,17 @@ private fun TrendingRecipes() {
                 contentDescription = null
             )
         }
-
-        Row(
-            modifier = Modifier
-                .padding(vertical = Padding.m)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            SmallFoodCard(modifier = Modifier.width(173.dp))
-            SmallFoodCard(modifier = Modifier.width(173.dp))
-        }
-
-        Row(
-            modifier = Modifier
-                .padding(vertical = Padding.m)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            SmallFoodCard(modifier = Modifier.width(173.dp))
-            SmallFoodCard(modifier = Modifier.width(173.dp))
+        trendingRecipes.chunked(2).forEach { recipeGroup ->
+            Row(
+                modifier = Modifier
+                    .padding(vertical = Padding.m)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                recipeGroup.forEach { recipe ->
+                    SmallFoodCard(recipe, modifier = Modifier.width(173.dp))
+                }
+            }
         }
     }
 }

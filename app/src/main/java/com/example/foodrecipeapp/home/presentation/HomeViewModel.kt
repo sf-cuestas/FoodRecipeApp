@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val recipes: List<Recipe>? = null,
     val recipeDetails: RecipeDetails? = null,
+    val trendingRecipes: List<Recipe>? = null,
     val isLoading: Boolean = false,
     val error: Boolean? = null
 )
@@ -50,7 +51,10 @@ class HomeViewModel(val homeController: HomeController) : ViewModel() {
         viewModelScope.launch {
             homeController.getRecipes().onSuccess {
                 _uiState.update { state ->
-                    state.copy(recipes = homeController.homeControllerState.value.recipes)
+                    state.copy(
+                        recipes = homeController.homeControllerState.value.recipes,
+                        trendingRecipes = homeController.homeControllerState.value.trendingRecipes
+                    )
                 }
                 uiState.value.recipes?.let { recipes ->
                     if (recipes.isNotEmpty()) {
