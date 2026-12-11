@@ -49,7 +49,7 @@ fun MediumFoodCard(
                 modifier = Modifier
                     .padding(top = Padding.m, start = Padding.m, end = Padding.m)
                     .fillMaxWidth(),
-                rating = 4.9f,
+                rating = "",
                 difficultyLevel = "Medium skill"
             )
             title?.let {

@@ -19,29 +19,31 @@ import com.example.foodrecipeapp.ui.theme.TextStyleTheme
 @Composable
 fun GeneralRecipeInfo(
     modifier: Modifier = Modifier,
-    rating: Float,
+    rating: String?,
     difficultyLevel: String,
-    calories: Int? = null
+    calories: String? = null
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_star),
-            tint = Color.Yellow,
-            contentDescription = null
-        )
-        Text(
-            modifier = Modifier.padding(start = Padding.s, end = Padding.m),
-            text = rating.toString(),
-            style = TextStyleTheme.subtitleTextStyle.copy(color = ColorTheme.Neutral)
-        )
-        Text(
-            modifier = Modifier.padding(horizontal = Padding.m),
-            text = "•",
-            style = TextStyleTheme.subtitleTextStyle.copy(color = ColorTheme.Neutral)
-        )
+        rating?.let {
+            Icon(
+                painter = painterResource(R.drawable.ic_star),
+                tint = Color.Yellow,
+                contentDescription = null
+            )
+            Text(
+                modifier = Modifier.padding(start = Padding.s, end = Padding.m),
+                text = it,
+                style = TextStyleTheme.subtitleTextStyle.copy(color = ColorTheme.Neutral)
+            )
+            Text(
+                modifier = Modifier.padding(horizontal = Padding.m),
+                text = "•",
+                style = TextStyleTheme.subtitleTextStyle.copy(color = ColorTheme.Neutral)
+            )
+        }
         Icon(
             modifier = Modifier.padding(start = Padding.xs, end = Padding.s),
             painter = painterResource(R.drawable.ic_cookin_skill),

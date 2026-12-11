@@ -81,12 +81,6 @@ fun FoodAppMain() {
             topBar = {
                 TopBar(
                     modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
-                    leadIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow),
-                            contentDescription = null
-                        )
-                    },
                     title = "Explore"
                 )
             }

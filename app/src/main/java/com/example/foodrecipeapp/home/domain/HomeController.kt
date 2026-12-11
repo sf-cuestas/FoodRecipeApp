@@ -31,6 +31,25 @@ class HomeController(
             }
         }.map {}
 
+    suspend fun getRecipeDetails(recipeId: String): Result<Unit> =
+        getAccessToken().onSuccess { token ->
+            _homeControllerState.update { state ->
+                state.copy(isLoading = true)
+            }
+
+            val result = homeRepository.getRecipeDetails(authorization = token, recipeId = recipeId)
+            _homeControllerState.update { state ->
+                result.fold(
+                    onSuccess = { data ->
+                        state.copy(recipeDetails = data.recipe, isLoading = false)
+                    },
+                    onFailure = {
+                        state.copy(isLoading = false, error = true)
+                    }
+                )
+            }
+        }.map {}
+
     suspend fun getAccessToken(): Result<String> {
         val token = authenticationRepository.getToken()
         if (token.isValid()) {

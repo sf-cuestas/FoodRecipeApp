@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.foodrecipeapp.R
+import com.example.foodrecipeapp.api.data.RecipeDetails
 import com.example.foodrecipeapp.ui.theme.Padding
 import com.example.foodrecipeapp.ui.theme.TextStyleTheme
 import com.example.foodrecipeapp.app.components.ButtonIcon
@@ -31,7 +32,7 @@ import com.example.foodrecipeapp.app.components.ProfileLabel
 import com.example.foodrecipeapp.ui.theme.FoodRecipeAppTheme
 
 @Composable
-fun BigFoodCard(author: String, onClickButton: () -> Unit = {} ) {
+fun BigFoodCard(recipeDetails: RecipeDetails, onClickButton: () -> Unit = {}) {
     Card(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
@@ -45,23 +46,26 @@ fun BigFoodCard(author: String, onClickButton: () -> Unit = {} ) {
         ) {
             FoodCardBackground(
                 modifier = Modifier.height(256.dp),
-                recipeSubtitle = "RUSTIC MEDITERRANEAN",
-                recipeTitle = "Creamy Tuscan Garlic Sun-Dried\nTomato Salmon",
-                preparationTime = 35
+                recipeSubtitle = "RECIPE OF THE DAY!",
+                recipeTitle = recipeDetails.recipe_name,
+                preparationTime = 35,
+                imageUrl = recipeDetails.recipe_images?.recipe_image?.first()
             )
             GeneralRecipeInfo(
                 modifier = Modifier.padding(top = Padding.l, start = Padding.l, end = Padding.l),
-                rating = 4.9f,
-                difficultyLevel = "Medium skill",
-                calories = 520
+                rating = recipeDetails.rating,
+                difficultyLevel = recipeDetails.recipe_types?.recipe_type.toString(),
+                calories = recipeDetails.serving_sizes?.serving?.calories
             )
-            Text(
-                modifier = Modifier.padding(Padding.l),
-                text = "Crispy pan-seared wild salmon tucked into a velvety parmesan, sweet garlic, and tart sun-dried tomato",
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                style = TextStyleTheme.paragraphTextStyle
-            )
+            recipeDetails.recipe_description?.let {
+                Text(
+                    modifier = Modifier.padding(Padding.l),
+                    text = recipeDetails.recipe_description,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    style = TextStyleTheme.paragraphTextStyle
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -69,10 +73,16 @@ fun BigFoodCard(author: String, onClickButton: () -> Unit = {} ) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                ProfileLabel(author)
-                ButtonIcon(text = stringResource(R.string.home_recipe_card_start), onClick = onClickButton, icon =  {
-                    Icon(painter = painterResource(R.drawable.ic_arrow), contentDescription = null)
-                })
+                ProfileLabel("auto")
+                ButtonIcon(
+                    text = stringResource(R.string.home_recipe_card_start),
+                    onClick = onClickButton,
+                    icon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_arrow),
+                            contentDescription = null
+                        )
+                    })
             }
         }
     }
@@ -82,6 +92,6 @@ fun BigFoodCard(author: String, onClickButton: () -> Unit = {} ) {
 @Composable
 private fun BigFoodCardPreview() {
     FoodRecipeAppTheme {
-        BigFoodCard("Marco")
+        //BigFoodCard(Recipe())
     }
 }

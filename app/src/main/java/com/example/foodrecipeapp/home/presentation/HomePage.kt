@@ -111,7 +111,9 @@ fun HomePage(
                     style = TextStyleTheme.paragraphTextStyle.copy(color = ColorTheme.Neutral)
                 )
             }
-            BigFoodCard("Marco", onClickButton = { navigateToRecipeDetail("sdfsd") })
+            uiState.value.recipeDetails?.let {
+                BigFoodCard(recipeDetails = it, onClickButton = { navigateToRecipeDetail("sdfsd") })
+            }
         }
 
         uiState.value.recipes?.let {
@@ -126,7 +128,7 @@ fun HomePage(
             modifier = modifier
         )
         Button(onClick = {
-            homeViewModel.getRecipes()
+            homeViewModel.updateHomeInformation()
             navigateToRecipeDetail("sudkud")
         }) {
             Text("sdafdsf")
