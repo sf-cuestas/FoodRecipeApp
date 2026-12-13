@@ -19,8 +19,7 @@ class SearchController(
                 state.copy(isLoading = true)
             }
 
-            val result =
-                searchRepository.searchRecipe(authorization = token, wordToSearch = wordToSearch)
+            val result = searchRepository.searchRecipe(authorization = token, wordToSearch = wordToSearch)
             _searchControllerState.update { state ->
                 result.fold(
                     onSuccess = { data ->

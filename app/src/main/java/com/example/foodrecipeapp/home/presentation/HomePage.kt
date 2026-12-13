@@ -12,14 +12,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,13 +25,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.foodrecipeapp.R
-import com.example.foodrecipeapp.app.components.Badge
-import com.example.foodrecipeapp.app.components.SearchBar
 import com.example.foodrecipeapp.app.data.Recipe
 import com.example.foodrecipeapp.home.components.BigFoodCard
 import com.example.foodrecipeapp.home.components.MediumFoodCard
 import com.example.foodrecipeapp.home.components.SmallFoodCard
-import com.example.foodrecipeapp.home.data.FastSearch
 import com.example.foodrecipeapp.ui.theme.ColorTheme
 import com.example.foodrecipeapp.ui.theme.FoodRecipeAppTheme
 import com.example.foodrecipeapp.ui.theme.Padding
@@ -61,25 +56,6 @@ fun HomePage(
             stringResource(R.string.home_title, "Felipe"),
             style = TextStyleTheme.titleTextStyle.copy(fontSize = 28.sp)
         )
-
-        SearchBar(
-            textFieldState = textFieldState,
-            searchResults = null,
-            onSearch = {})
-
-        LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = Padding.l),
-            horizontalArrangement = Arrangement.spacedBy(Padding.s)
-        ) {
-            items(FastSearch.entries) { entry ->
-                Badge(
-                    text = entry.text,
-                    backgroundColor = Color.White
-                )
-            }
-        }
 
         Column(
             modifier = Modifier.padding(vertical = Padding.xxl),
